@@ -1,0 +1,8 @@
+text,label,source
+"Your internship offer is confirmed. Pay ₹2000 registration fee today.",phishing,internship_email
+"Dear user, your UPI will be blocked. Update KYC immediately: http://upi-verify.in",phishing,upi_sms
+"Hi, are we still meeting for lab record submission?",legit,whatsapp
+"Congratulations! You have been shortlisted. Click link to join immediately.",phishing,whatsapp
+"Your OTP is 482931. Do not share it with anyone.",legit,sms
+"Urgent: Pay electricity bill now to avoid disconnection.",phishing,sms
+"आपका UPI बंद हो जाएगा। अभी अपडेट करें",phishing,upi_sms

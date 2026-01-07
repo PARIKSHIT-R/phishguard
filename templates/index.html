@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PhishGuard – Scam Risk Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(120deg, #1e3c72, #2a5298);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            font-size: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f4f7fb;
+            border-left: 6px solid #2a5298;
+        }
+
+        .risk {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .high-risk {
+            color: #c0392b;
+        }
+
+        .medium-risk {
+            color: #e67e22;
+        }
+
+        .low-risk {
+            color: #27ae60;
+        }
+
+        ul {
+            margin-top: 10px;
+        }
+
+        .tags span {
+            display: inline-block;
+            background: #e1ecf4;
+            color: #1e3c72;
+            padding: 6px 10px;
+            margin: 5px 5px 0 0;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>PhishGuard</h1>
+    <p class="subtitle">Explainable Scam Detection for Students</p>
+
+    <form method="post" action="/analyze_web">
+        <textarea name="text" rows="6" placeholder="Paste SMS, WhatsApp message, or email text here..."></textarea>
+        <br>
+        <button type="submit">Analyze Message</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p><b>Prediction:</b> {{ result.prediction }}</p>
+
+        {% if result.risk_score >= 70 %}
+            <p class="risk high-risk">Risk Score: {{ result.risk_score }}/100 (High Risk)</p>
+        {% elif result.risk_score >= 40 %}
+            <p class="risk medium-risk">Risk Score: {{ result.risk_score }}/100 (Medium Risk)</p>
+        {% else %}
+            <p class="risk low-risk">Risk Score: {{ result.risk_score }}/100 (Low Risk)</p>
+        {% endif %}
+
+        <h4>Why this message looks suspicious:</h4>
+        <ul>
+            {% for r in result.reasons %}
+                <li>{{ r }}</li>
+            {% endfor %}
+        </ul>
+
+        <h4>Highlighted Patterns:</h4>
+        <div class="tags">
+            {% for h in result.highlights %}
+                <span>{{ h }}</span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        This tool is for awareness and learning purposes only.
+    </div>
+</div>
+
+</body>
+</html>
